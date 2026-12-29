@@ -1,8 +1,7 @@
 #views {
     position: relative;
     max-width: 21rem;
-    margin-top: 2rem;
-    padding-bottom: 2rem;
+    margin-top: calc(2 * var(--section-gap));
     font-family: "Trebuchet MS", sans-serif;
     font-variant-numeric: tabular-nums;
     --land: #e0e4e8;
