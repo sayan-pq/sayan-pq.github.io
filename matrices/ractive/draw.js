@@ -42,7 +42,6 @@ Module.import('matrix').then(function (Matrix) {
 
 
   three.camera.position.set(0, 0, 3);
-  three.renderer.setClearColor(new THREE.Color(0xFFFFFF), 1.0);
 
   var view = mathbox.set({
     focus: 3
@@ -51,15 +50,26 @@ Module.import('matrix').then(function (Matrix) {
     scale: [2, 2, 2]
   });
 
-  view.axis();
-  view.axis({ axis: 2 });
+  var xAxis = view.axis();
+  var yAxis = view.axis({ axis: 2 });
 
-  view.grid({
+  var grid = view.grid({
     divideX: 8,
     width: 1,
     opacity: 0.5,
     zBias: -5
   });
+
+  function updateTheme() {
+    var colors = getComputedStyle(document.body);
+    three.renderer.setClearColor(new Color(colors.backgroundColor), 1.0);
+    var axisColor = colors.getPropertyValue('--axis').trim();
+    xAxis.set('color', axisColor);
+    yAxis.set('color', axisColor);
+    grid.set('color', axisColor);
+  }
+  updateTheme();
+  window.addEventListener('themechange', updateTheme);
 
   // eigenvectors
   var eigenColors = ['#FF0000', '#0059FF'];

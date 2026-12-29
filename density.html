@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<script src="theme.js"></script>
+<link rel="stylesheet" href="css/theme.css">
 <title>Probability Distributions</title>
 
 <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@3.1.0/plotly.min.js"></script>
@@ -14,7 +16,6 @@
     max-width: 1000px;
     margin: 40px auto;
     padding: 0 20px;
-    color: #222;
   }
 
   h1 {
@@ -211,6 +212,20 @@
 
 
 <script>
+function plotTheme() {
+    const colors = getComputedStyle(document.body);
+    const axis = {
+        gridcolor: colors.getPropertyValue("--grid").trim(),
+        zerolinecolor: colors.getPropertyValue("--axis").trim()
+    };
+    return {
+        paper_bgcolor: colors.backgroundColor,
+        plot_bgcolor: colors.backgroundColor,
+        font: { color: colors.color },
+        colorway: [document.documentElement.dataset.theme === "dark" ? "#80bdff" : "#1f77b4"],
+        template: { layout: { xaxis: axis, yaxis: axis } }
+    };
+}
 
 /* ============================================================
    LOG GAMMA FUNCTION
@@ -325,6 +340,7 @@ function updateGamma() {
         }],
 
         {
+            ...plotTheme(),
             title:
                 "Gamma(" +
                 alpha.toFixed(1) +
@@ -424,6 +440,7 @@ function updateBeta() {
         }],
 
         {
+            ...plotTheme(),
             title:
                 "Beta(" +
                 alpha.toFixed(1) +
@@ -529,6 +546,7 @@ function updateNormal() {
         }],
 
         {
+            ...plotTheme(),
             title:
                 "Normal(" +
                 mu.toFixed(1) +
@@ -595,11 +613,14 @@ document
 
 
 
-/* Initial plots */
+function refreshPlots() {
+    updateGamma();
+    updateBeta();
+    updateNormal();
+}
 
-updateGamma();
-updateBeta();
-updateNormal();
+window.addEventListener("themechange", refreshPlots);
+refreshPlots();
 
 </script>
 
