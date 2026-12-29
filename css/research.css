@@ -1,0 +1,66 @@
+#paper-order:not([hidden]) {
+    display: flex;
+    gap: 26px;
+    margin-bottom: 24px;
+}
+
+#paper-order button {
+    position: relative;
+    min-height: 42px;
+    border: 0;
+    background: none;
+    font: 500 1rem/1.2 "Trebuchet MS", sans-serif;
+    color: #555b63;
+    cursor: pointer;
+}
+
+[data-theme="dark"] #paper-order button {
+    color: #bcc0c7;
+}
+
+#paper-order button[aria-pressed="true"] {
+    font-weight: bold;
+    color: var(--foreground);
+}
+
+#paper-order button[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 1px;
+    border-bottom: 3px solid #cfae70;
+}
+
+#paper-order button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+#by-topic h2 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+#by-topic h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--grid);
+}
+
+#by-topic h3 {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+#by-topic ol + h3 {
+    margin-top: 26px;
+}
+
+#by-topic .count {
+    font-size: 0.9em;
+    font-weight: normal;
+    opacity: 0.72;
+}
