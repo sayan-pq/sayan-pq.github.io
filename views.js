@@ -30,8 +30,7 @@
         button.setAttribute('aria-label', name(country) + ', ' + viewCount(count));
         const flag = document.createElement('span');
         flag.setAttribute('aria-hidden', 'true');
-        if (country === 'XX') flag.textContent = '🌐';
-        else flag.className = 'flag:' + country;
+        flag.className = 'flag:' + country;
         button.append(flag, format.format(count));
 
         const show = () => showDetail(country, count, button);
@@ -89,20 +88,11 @@
             countries.reduce((sum, row) => sum + row.count, 0) !== total) return;
 
         section.querySelector('.view-total').textContent = format.format(total);
-        list.style.setProperty('--digits', format.format(countries[0].count).length);
-        countries.forEach(addFlag);
-        const limit = 12;
-        if (countries.length > limit) {
-            const toggle = section.querySelector('.view-toggle');
-            toggle.hidden = false;
-            function expand(open) {
-                clearDetail();
-                Array.from(list.children).slice(limit).forEach(row => row.hidden = !open);
-                toggle.textContent = open ? 'Show fewer' : 'Show all ' + countries.length + ' locations';
-                toggle.setAttribute('aria-expanded', String(open));
-            }
-            toggle.addEventListener('click', () => expand(toggle.getAttribute('aria-expanded') === 'false'));
-            expand(false);
+        // The Worker returns countries in descending order of views.
+        const topCountries = countries.filter(row => row.country !== 'XX').slice(0, 4);
+        if (topCountries.length) {
+            list.style.setProperty('--digits', format.format(topCountries[0].count).length);
+            topCountries.forEach(addFlag);
         }
         document.addEventListener('pointerdown', event => {
             if (!section.contains(event.target)) clearDetail();

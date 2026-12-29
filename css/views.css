@@ -1,6 +1,7 @@
 #views {
     position: relative;
     max-width: 21rem;
+    margin-top: 2rem;
     padding-bottom: 2rem;
     font-family: "Trebuchet MS", sans-serif;
     font-variant-numeric: tabular-nums;
@@ -46,7 +47,7 @@
     fill-opacity: 1;
 }
 
-#country-views {
+#country-views:not(:empty) {
     --column: max(4.5rem, 2.25rem + var(--digits) * 1ch);
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--column)), 1fr));
@@ -55,16 +56,13 @@
     margin-top: 0.5rem;
 }
 
-#views button {
+#country-views button {
     background: none;
     border: 0;
     color: inherit;
     font: 0.875rem "Trebuchet MS", sans-serif;
     font-variant-numeric: tabular-nums;
     cursor: pointer;
-}
-
-#country-views button {
     display: flex;
     align-items: center;
     gap: 0.375rem;
@@ -92,10 +90,4 @@
     max-width: 90%;
     text-align: center;
     font-size: 0.8125rem;
-}
-
-#views .view-toggle {
-    color: var(--visited);
-    text-decoration: underline;
-    padding: 0.45rem 0;
 }
