@@ -1,7 +1,58 @@
+.research-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 12px;
+    margin-bottom: 24px;
+}
+
 #paper-order:not([hidden]) {
     display: flex;
     gap: 26px;
-    margin-bottom: 24px;
+}
+
+.scholar-link {
+    display: inline-flex;
+    align-items: center;
+    margin-left: auto;
+    min-height: 42px;
+    gap: 6px;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.scholar-link span {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.scholar-arrow {
+    margin-left: -3px;
+}
+
+@media (max-width: 420px) {
+    #paper-order:not([hidden]) {
+        gap: 18px;
+    }
+
+    .scholar-link {
+        font-size: 0.9375rem;
+        gap: 5px;
+    }
+}
+
+@media (max-width: 355px) {
+    #paper-order:not([hidden]) {
+        gap: 12px;
+    }
+
+    .scholar-link {
+        font-size: 0.875rem;
+    }
+
+    .scholar-arrow {
+        display: none;
+    }
 }
 
 #paper-order button {
