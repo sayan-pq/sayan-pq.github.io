@@ -27,10 +27,21 @@ nav ul li a{
 	padding: 30px;
 	font-family: verdana, sans-serif;
 }
-@media (max-width: 660px) {
+@media (max-width: 700px) {
+	nav {
+		display: flex;
+		gap: 0.75rem;
+	}
+	nav ul {
+		display: flex;
+		flex: 1;
+		justify-content: space-between;
+	}
 	nav ul li a {
-		padding: 0 1.25vw;
-		font-size: min(4vw, 16px);
+		display: block;
+		padding: 0;
+		font-size: min(3.75vw, 16px);
+		white-space: nowrap;
 	}
 }
 nav ul li:hover{
@@ -74,6 +85,7 @@ div ul li{
 	height: 45px;
 }
 .main{
+	padding-inline: 1rem;
 	max-width: 1050px;
 	margin: auto;
 }
@@ -82,8 +94,16 @@ article{
 	margin: auto;
 }
 #content {
-	width: 800px;
- 	height: 250px;
+	display: flow-root;
+	max-width: 800px;
+}
+#content img {
+	width: min(40%, 269px);
+	height: auto;
+	margin: 0.5rem 1rem 0.5rem 0;
+}
+#contact {
+	margin-top: 2rem;
 }
 img {
 float: left;
@@ -103,8 +123,17 @@ h2 {
 ol {
 	color: #000;
 	font-size: 15px;
-	margin-left: 15px;
+	padding-inline-start: 2em;
 	font-family: Trebuchet MS, sans-serif;
+}
+@media (max-width: 800px) {
+	#container {
+		overflow-wrap: anywhere;
+	}
+	#container p, #container ol {
+		font-size: 1rem;
+		line-height: 1.45;
+	}
 }
 table {
   border-collapse: collapse;
