@@ -7,6 +7,8 @@
 	<link rel="stylesheet" href="css/theme.css">
 	<title>Sayan Das</title>
 	<link rel="stylesheet" type="text/css" href="css/style.css?v=e8032b8">
+	<link rel="stylesheet" href="css/views.css">
+	<script src="views.js" defer></script>
 </head>
 <body>
 <header>
@@ -52,6 +54,21 @@ Vanderbilt University<br />
 1408 Stevenson Center <br />
 Nashville, TN 37240</p>
 </div>
+
+<section id="views" aria-labelledby="views-heading" data-counter="" hidden>
+  <h2 id="views-heading">Homepage views</h2>
+  <p></p>
+  <div class="view-breakdown">
+    <figure hidden aria-hidden="true">
+      <svg viewBox="0 0 1200 586"></svg>
+      <figcaption>Hover or tap a country to see its views</figcaption>
+    </figure>
+    <div class="view-locations">
+      <ul id="country-views" aria-label="Views by location"></ul>
+      <button type="button" aria-controls="country-views" aria-expanded="false" hidden></button>
+    </div>
+  </div>
+</section>
   </div>
   </div1>
 	</div>
