@@ -80,6 +80,9 @@ nav ul li:hover{
 h2 {
 	font: bold 20px/1.3 "Trebuchet MS", sans-serif;
 }
+.site-heading h2 {
+	font-size: clamp(1rem, 5vw, 1.25rem);
+}
 #container {
 	--section-gap: 2rem;
 	--paragraph-gap: 0.875rem;
