@@ -1,0 +1,14 @@
+{
+  "name": "sayan-homepage-views",
+  "main": "worker.js",
+  "compatibility_date": "2025-10-08",
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sayan-homepage-views",
+      // Deploy to Cloudflare replaces this template ID with the new D1 database ID.
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ]
+}
