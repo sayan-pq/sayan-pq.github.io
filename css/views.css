@@ -1,5 +1,6 @@
 #views {
-    max-width: 800px;
+    position: relative;
+    max-width: 21rem;
     padding-bottom: 2rem;
     font-family: "Trebuchet MS", sans-serif;
     font-variant-numeric: tabular-nums;
@@ -15,19 +16,15 @@
 }
 
 #views h2 {
-    margin-bottom: 0;
+    font-size: 1.125rem;
+    margin: 0 0 0.5rem;
+    padding: 0;
+    border: 0;
 }
 
-.view-breakdown {
-    display: flex;
-    align-items: start;
-    gap: 2rem;
-    margin-top: 1rem;
-}
-
-#views figure {
-    flex: 1;
-    min-width: 0;
+.view-total {
+    margin-left: 0.25rem;
+    color: var(--visited);
 }
 
 #views svg {
@@ -41,49 +38,64 @@
 
 #views .visited {
     fill: var(--visited);
+    fill-opacity: var(--intensity);
 }
 
-#views path:hover {
+#views path.highlighted {
     fill: var(--highlight);
+    fill-opacity: 1;
 }
 
-#views figcaption {
-    color: var(--axis);
-    margin-top: 0.5rem;
+#country-views {
+    --column: max(4.5rem, 2.25rem + var(--digits) * 1ch);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--column)), 1fr));
+    list-style: none;
     font-size: 0.875rem;
-    text-align: center;
-}
-
-.view-locations {
-    width: min(100%, 18rem);
-}
-
-#views li:not([hidden]) {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.6rem 0;
-    border-bottom: 1px solid var(--grid);
-    line-height: 1.35;
+    margin-top: 0.5rem;
 }
 
 #views button {
     background: none;
-    color: var(--visited);
     border: 0;
-    text-decoration: underline;
-    padding: 0.75rem 0;
-    font: inherit;
+    color: inherit;
+    font: 0.875rem "Trebuchet MS", sans-serif;
+    font-variant-numeric: tabular-nums;
     cursor: pointer;
 }
 
-@media (max-width: 680px) {
-    .view-breakdown {
-        display: block;
-    }
+#country-views button {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 1.625rem;
+}
 
-    .view-locations {
-        width: 100%;
-        margin-top: 0.75rem;
-    }
+#country-views span {
+    width: 1.5em;
+    line-height: 1;
+    text-align: center;
+    border-radius: 1px;
+    box-shadow: 0 0 0 1px #8884;
+}
+
+.view-detail:not(:empty) {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+    background: var(--foreground);
+    color: var(--background);
+    padding: 0.25rem 0.5rem;
+    border-radius: 3px;
+    width: max-content;
+    max-width: 90%;
+    text-align: center;
+    font-size: 0.8125rem;
+}
+
+#views .view-toggle {
+    color: var(--visited);
+    text-decoration: underline;
+    padding: 0.45rem 0;
 }

@@ -7,8 +7,9 @@
 	<link rel="stylesheet" href="css/theme.css">
 	<title>Sayan Das</title>
 	<link rel="stylesheet" type="text/css" href="css/style.css?v=e8032b8">
-	<link rel="stylesheet" href="css/views.css">
-	<script src="views.js" defer></script>
+	<link rel="stylesheet" href="css/flags.css">
+	<link rel="stylesheet" href="css/views.css?v=flags">
+	<script src="views.js?v=flags" defer></script>
 </head>
 <body>
 <header>
@@ -57,18 +58,13 @@ Nashville, TN 37240</p>
 
 <section id="views" aria-labelledby="views-heading"
          data-counter="https://sayan-pq-github-io.sayan-isi-official-5f0.workers.dev/" hidden>
-  <h2 id="views-heading">Homepage views</h2>
-  <p></p>
-  <div class="view-breakdown">
-    <figure hidden aria-hidden="true">
-      <svg viewBox="0 0 1200 586"></svg>
-      <figcaption>Hover or tap a country to see its views</figcaption>
-    </figure>
-    <div class="view-locations">
-      <ul id="country-views" aria-label="Views by location"></ul>
-      <button type="button" aria-controls="country-views" aria-expanded="false" hidden></button>
-    </div>
-  </div>
+  <h2 id="views-heading">Homepage views <span class="view-total"></span></h2>
+  <figure hidden aria-hidden="true">
+    <svg viewBox="0 0 1200 586"></svg>
+  </figure>
+  <ul id="country-views" aria-label="Views by location"></ul>
+  <span class="view-detail" aria-hidden="true"></span>
+  <button class="view-toggle" type="button" aria-controls="country-views" aria-expanded="false" hidden></button>
 </section>
   </div>
   </div1>
