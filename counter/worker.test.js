@@ -1,9 +1,8 @@
 import { Miniflare } from 'miniflare';
-import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-test('only homepage POSTs increment D1, including concurrent views', async t => {
+function startWorker(t) {
     const worker = new Miniflare({
         modules: true,
         scriptPath: 'worker.js',
@@ -12,11 +11,22 @@ test('only homepage POSTs increment D1, including concurrent views', async t => 
         cf: false
     });
     t.after(() => worker.dispose());
-    const db = await worker.getD1Database('DB');
-    await db.prepare(readFileSync('migrations/0001_views.sql', 'utf8')).run();
+    return worker;
+}
 
-    const url = 'https://counter.example/';
-    const origin = 'https://sayan-pq.github.io';
+const url = 'https://counter.example/';
+const origin = 'https://sayan-pq.github.io';
+
+test('the first visit can initialize a fresh database without a prior GET', async t => {
+    const worker = startWorker(t);
+    const first = await worker.dispatchFetch(url, {
+        method: 'POST', headers: { Origin: origin }, cf: { country: 'US' }
+    });
+    assert.deepEqual(await first.json(), { total: 1, countries: [{ country: 'US', count: 1 }] });
+});
+
+test('only homepage POSTs increment D1, including concurrent views', async t => {
+    const worker = startWorker(t);
     const read = async () => (await worker.dispatchFetch(url)).json();
     const count = country => worker.dispatchFetch(url, {
         method: 'POST', headers: { Origin: origin }, cf: { country }

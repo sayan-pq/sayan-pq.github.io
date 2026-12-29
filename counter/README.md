@@ -1,8 +1,8 @@
 # Homepage views
 
-[Deploy to Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/sayan-pq/sayan-pq.github.io/tree/main/counter)
+For Cloudflare Workers Builds connected to the website repository, use the root directory `/`, leave the build command blank, and use `npx wrangler deploy`. The top-level `wrangler.jsonc` deploys only the counter. Wrangler provisions the D1 database for the `DB` binding, and the Worker creates the table on the first request. GitHub Pages continues to serve the website.
 
-Sign in to Cloudflare, select a new repository for the Worker, and keep the D1 binding named `DB`. The button copies only this folder, creates the database, and replaces the template database ID in the copy. Keep `npm run deploy` as the deploy command so the table is created before the Worker starts.
+For a separate repository instead, use [Deploy to Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/sayan-pq/sayan-pq.github.io/tree/main/counter). This copies the `counter` folder and replaces the database ID in its template configuration. Choose only one deployment method.
 
 Open the production `https://…workers.dev/` URL. An empty database should return `{"total":0,"countries":[]}`. Put this public URL in the homepage's `data-counter` attribute and publish the homepage. No API token belongs in the website. Clear the attribute to disable counting.
 

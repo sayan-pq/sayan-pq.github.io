@@ -1,4 +1,5 @@
 const homepage = 'https://sayan-pq.github.io';
+let initialized = false;
 
 export default {
     async fetch(request, env) {
@@ -16,6 +17,16 @@ export default {
         }
 
         const statements = [];
+        // Workers Builds can bind an empty D1 database during deployment.
+        // Initialize once per isolate, even if the first request is a POST.
+        if (!initialized) {
+            statements.push(env.DB.prepare(`
+                CREATE TABLE IF NOT EXISTS views (
+                    country TEXT PRIMARY KEY,
+                    count INTEGER NOT NULL
+                ) WITHOUT ROWID
+            `));
+        }
         if (record) {
             // Use Cloudflare's country estimate. XX covers unknown and Tor locations.
             const code = request.cf?.country;
@@ -29,6 +40,7 @@ export default {
         // A single D1 transaction includes this view in the returned breakdown.
         statements.push(env.DB.prepare('SELECT country, count FROM views ORDER BY count DESC, country'));
         const batch = await env.DB.batch(statements);
+        initialized = true;
         const countries = batch.at(-1).results;
         const total = countries.reduce((sum, row) => sum + row.count, 0);
         return Response.json({ total, countries }, {

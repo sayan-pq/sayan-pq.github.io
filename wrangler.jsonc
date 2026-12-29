@@ -1,0 +1,10 @@
+{
+  "name": "sayan-pq-github-io",
+  "main": "counter/worker.js",
+  "compatibility_date": "2025-10-08",
+  "workers_dev": true,
+  // Let Workers Builds provision D1 on the first deployment and reuse it later.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "sayan-homepage-views" }
+  ]
+}
