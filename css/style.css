@@ -105,25 +105,9 @@ article{
 	height: auto;
 	margin: 0.5rem 1rem 0.5rem 0;
 }
-#contact, #visitors {
+#contact {
 	margin-top: 2rem;
-}
-#visitors {
 	padding-bottom: 2rem;
-}
-#visitors p:not([hidden]) + p {
-	margin-top: 1rem;
-}
-#visitors img {
-	background: white;
-	float: none;
-	max-width: 100%;
-	height: auto;
-	vertical-align: middle;
-}
-#visitors .visitor-map {
-	display: block;
-	margin-bottom: 0.5rem;
 }
 img {
 float: left;
