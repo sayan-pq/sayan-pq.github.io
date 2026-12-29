@@ -27,13 +27,19 @@ nav ul li a{
 	padding: 30px;
 	font-family: verdana, sans-serif;
 }
+@media (max-width: 660px) {
+	nav ul li a {
+		padding: 0 1.25vw;
+		font-size: min(4vw, 16px);
+	}
+}
 nav ul li:hover{
 	background-color: #a86c6c;
 }
 usl li{
 	list-style-type: none;
 }
-usl li a{
+usl li a, .site-name{
 	text-decoration: none;
 	color: #000;
 	font-size: 45px;
@@ -46,7 +52,7 @@ p1{
 	font-size: 36px;
 	padding: 10px;
 }
-usl h2{
+usl h2, .site-heading h2{
 text-decoration: none;
 	color: #000;
 	font-size: 20px;
